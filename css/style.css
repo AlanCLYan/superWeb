@@ -526,3 +526,201 @@ a.btn:hover { text-decoration: none; }
   .tg-sentence { font-size: 1.25rem; }
   .tg-q, .tg-answer { grid-template-columns: 4.5em 1fr; }
 }
+
+/* =============================================
+   日文學習
+   ============================================= */
+:root { --ja-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif; }
+[lang="ja"] { font-family: var(--ja-font); }
+.jp-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: var(--border); width: 100%; }
+.jp-bar.big { height: 8px; max-width: 640px; }
+.jp-bar .done { background: var(--good); }
+.jp-bar .learning { background: var(--accent); }
+.jp-say {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px;
+  padding: 4px 12px; font: inherit; font-size: .9rem; cursor: pointer; line-height: 1.4; flex-shrink: 0;
+}
+.jp-say:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 首頁：今日學習 */
+.jp-today { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 22px; }
+.jp-today-main { flex: 1 1 320px; min-width: 0; }
+.jp-today-main h2 { margin-bottom: 8px; font-size: 1.25rem; }
+.jp-today-main p { margin: 0 0 6px; line-height: 1.7; }
+.jp-today-nums { display: flex; gap: 22px; flex-wrap: wrap; }
+.jp-today-nums strong { font-size: 1.7rem; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.jp-today-act { display: flex; flex-direction: column; align-items: stretch; gap: 10px; flex: 0 0 auto; min-width: 200px; }
+.jp-today-act .btn { text-align: center; }
+.jp-daily { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.jp-daily select { width: auto; padding: 4px 8px; }
+.jp-done-msg { margin: 0; text-align: center; font-weight: 600; }
+.jp-today + .warn { margin-top: 16px; }
+.jp-overall { margin: 18px 0 0; }
+.jp-overall .tg-legend { margin-bottom: 0; }
+.jp-sec { margin: 26px 0 12px; font-size: 1.1rem; }
+
+/* 學習路徑 */
+.jp-path { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.jp-stage { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.jp-stage-head { display: flex; gap: 12px; align-items: flex-start; }
+.jp-stage-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font-size: 1.45rem; font-weight: 700;
+}
+.jp-stage-text h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.jp-stage-text h3 .small { font-weight: 400; }
+.jp-stage-text p { margin: 4px 0 0; line-height: 1.6; }
+.jp-units { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.jp-unit {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center;
+  padding: 9px 2px; border-bottom: 1px solid var(--border); color: var(--text);
+}
+.jp-unit:hover { text-decoration: none; background: var(--bg); }
+.jp-unit .jp-bar { grid-column: 1 / -1; height: 4px; }
+.jp-unit-name { min-width: 0; }
+.jp-unit-side { display: flex; align-items: center; gap: 8px; }
+.jp-unit.current .jp-unit-name { color: var(--accent); font-weight: 600; }
+.jp-unit.done .jp-unit-name { color: var(--good); }
+.jp-unit.done .jp-unit-name::after { content: " ✓"; }
+.jp-units li:last-child .jp-unit { border-bottom: 0; }
+
+/* 單元頁、課文 */
+.jp-unit-card { max-width: 760px; padding: 22px; }
+.jp-unit-card > .muted.small { margin: 0 0 4px; }
+.jp-unit-title { font-size: 1.4rem; margin: 0 0 10px; }
+.jp-unit-prog { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; max-width: 420px; }
+.jp-lesson p { line-height: 1.8; margin: 0 0 10px; }
+.jp-lesson strong { color: var(--accent); }
+.jp-point { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 1.3rem; padding: 12px 14px; background: var(--accent-soft); border-radius: 10px; }
+.jp-sub { margin: 20px 0 10px; font-size: .95rem; color: var(--muted); font-weight: 600; }
+.jp-examples { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.jp-examples li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: var(--bg); border-radius: 10px; }
+.jp-examples p { margin: 0 0 2px !important; }
+.jp-ex-kana { font-size: 1.15rem; }
+.jp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.jp-chip {
+  display: flex; flex-direction: column; align-items: center; min-width: 56px; padding: 6px 8px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 1.5rem; line-height: 1.2;
+}
+.jp-chip small { font-size: .75rem; color: var(--muted); font-family: system-ui, sans-serif; }
+.jp-chip.learning { border-color: var(--accent); background: var(--accent-soft); }
+.jp-chip.done { border-color: var(--good); background: var(--good-soft); }
+.jp-unit-actions { margin-top: 20px; }
+.jp-unit-actions .btn { display: inline-block; }
+.jp-pager { display: flex; justify-content: space-between; gap: 12px; max-width: 760px; margin-top: 14px; }
+
+/* 單字列表 */
+.jp-wordlist { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.jp-word { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--border); }
+.jp-word-main p { margin: 0; }
+.jp-word-kana { font-size: 1.2rem; font-weight: 600; }
+.jp-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+.jp-word.learning .jp-dot { background: var(--accent); }
+.jp-word.done .jp-dot { background: var(--good); }
+.jp-pairrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 2px; border-bottom: 1px solid var(--border); }
+.jp-pairone { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; }
+.jp-pairone b { font-size: 1.15rem; }
+
+/* 五十音表 */
+.jp-kana-legend { margin: 0; }
+.jp-grid { display: grid; gap: 6px; max-width: 520px; }
+.jp-grid.five { grid-template-columns: repeat(5, 1fr); }
+.jp-grid.three { grid-template-columns: repeat(3, 1fr); max-width: 330px; }
+.jp-cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text);
+  cursor: pointer; font: inherit; padding: 2px; min-width: 0;
+}
+.jp-cell span { font-size: clamp(1.35rem, 6vw, 1.9rem); line-height: 1.15; }
+.jp-grid.three .jp-cell { aspect-ratio: auto; padding: 8px 2px; }
+.jp-cell small { font-size: .72rem; color: var(--muted); }
+.jp-cell.empty { border: 0; background: none; cursor: default; }
+.jp-cell.learning { background: var(--accent-soft); border-color: transparent; }
+.jp-cell.done { background: var(--good-soft); border-color: transparent; }
+.jp-cell.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+.jp-detail {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30;
+  width: min(560px, calc(100% - 24px)); display: flex; align-items: center; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .18);
+}
+.jp-detail[hidden] { display: none; }
+.jp-detail-ch { font-size: 2.6rem; line-height: 1; min-width: 1.2em; text-align: center; }
+.jp-detail-body { flex: 1; min-width: 0; }
+.jp-detail-body p { margin: 0 0 2px; }
+#jp-view .jp-grid + .jp-sub { margin-top: 24px; }
+#jp-view .jp-grid:last-of-type { margin-bottom: 110px; }
+
+/* 文法課列表 */
+.jp-glist { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; max-width: 760px; }
+.jp-gitem { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; color: var(--text); }
+.jp-gitem:hover { text-decoration: none; border-color: var(--accent); }
+.jp-gitem h3 { font-weight: 600; }
+.jp-gitem p { margin: 2px 0 0; }
+.jp-gno { font-size: 1.1rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* 學習流程 */
+.jp-study-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 560px; margin: 0 auto 8px; }
+.jp-progress { max-width: 560px; }
+.jp-flow { max-width: 560px; margin: 8px auto 0; padding: 22px 20px 20px; text-align: center; }
+.jp-flow .btn-big { width: 100%; margin-top: 18px; }
+.jp-flow .jp-lesson { text-align: left; }
+.jp-flow .jp-unit-title { text-align: left; }
+.jp-tag { display: inline-block; margin: 0 0 6px; font-size: .78rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+.jp-flow > .jp-tag:first-child { display: table; }
+.jp-big { font-family: var(--ja-font); font-size: 5.2rem; line-height: 1.15; margin: 8px 0 2px; }
+.jp-big-word { font-size: 2.6rem; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.jp-big-word.long { font-size: 1.85rem; }
+.jp-big-ro { font-family: inherit; font-size: 3rem; font-weight: 600; }
+.jp-big-zh { font-family: inherit; font-size: 1.9rem; font-weight: 600; }
+.jp-ro { margin: 0 0 6px; color: var(--muted); font-size: 1.15rem; letter-spacing: .02em; min-height: 1em; }
+.jp-kanji { margin: 0 0 4px; font-size: 1.2rem; color: var(--muted); }
+.jp-zh { margin: 4px 0 10px; font-size: 1.3rem; font-weight: 600; }
+.jp-facts { display: grid; grid-template-columns: 3.5em 1fr; gap: 6px 10px; text-align: left; margin: 18px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 10px; }
+.jp-facts dt { color: var(--muted); font-size: .85rem; padding-top: 2px; }
+.jp-facts dd { margin: 0; line-height: 1.6; }
+.jp-facts .jp-say { padding: 0 8px; margin-left: 6px; font-size: .8rem; }
+.jp-quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.jp-quiz-top .jp-tag { margin: 0; }
+.jp-prompt { min-height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 4px 0; }
+.jp-prompt p { margin: 4px 0; }
+.jp-ask { color: var(--muted); margin: 6px 0 14px; }
+.jp-listen {
+  width: 96px; height: 96px; border-radius: 50%; border: 0; cursor: pointer; font-size: 2.4rem;
+  background: var(--accent-soft); color: var(--accent);
+}
+.jp-listen:active { transform: scale(.96); }
+.jp-gq { font-size: 1.45rem; line-height: 1.7; }
+.jp-options { grid-template-columns: repeat(2, 1fr); text-align: center; }
+.jp-options .quiz-opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; font-size: 1.05rem; text-align: center; }
+.jp-options .quiz-opt small { color: var(--muted); font-size: .8rem; }
+.jp-opt-kana { font-size: 1.8rem; line-height: 1.2; }
+.jp-key { position: absolute; top: 4px; left: 8px; font-size: .7rem; color: var(--muted); }
+.jp-options.two .jp-opt-kana { font-size: 1.5rem; }
+.jp-quiz .tg-result { text-align: left; }
+.jp-quiz .tg-result p { margin: 0 0 4px; }
+.jp-quiz .tg-result .jp-say { padding: 0 8px; font-size: .8rem; vertical-align: 2px; }
+.jp-ans-big { font-size: 1.6rem; margin-right: 6px; }
+.jp-ans-sentence { font-size: 1.2rem; }
+.jp-quiz .spell-row input { font-family: inherit; text-align: center; }
+.jp-quiz #jp-skip { display: block; margin: 12px auto 0; }
+.jp-keys { display: none; }
+@media (hover: hover) and (pointer: fine) { .jp-keys { display: block; } }
+.jp-donecard h2 { font-size: 1.4rem; margin-bottom: 12px; }
+.jp-done-nums { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin: 6px 0 10px; }
+.jp-done-nums span { display: flex; flex-direction: column; color: var(--muted); font-size: .85rem; }
+.jp-done-nums strong { font-size: 1.8rem; color: var(--text); }
+.jp-done-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 12px; }
+.jp-done-actions .btn { min-width: 140px; text-align: center; }
+
+@media (max-width: 560px) {
+  .jp-today { padding: 18px; }
+  .jp-today-act { width: 100%; }
+  .jp-path { grid-template-columns: 1fr; }
+  .jp-big { font-size: 4.4rem; }
+  .jp-big-word { font-size: 2.2rem; }
+  .jp-big-word.long { font-size: 1.6rem; }
+  .jp-gq { font-size: 1.25rem; }
+  .jp-flow { padding: 18px 16px; }
+  .jp-unit-card { padding: 18px; }
+}

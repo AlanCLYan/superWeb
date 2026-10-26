@@ -39,7 +39,10 @@ const SCHEMA = {
               'senses'],  // senses：詞性、中英解釋、例句（JSON 格式）
   // 台語用字 700 字：每個字詞的練習進度（id 是字表編號，例如 003）
   //   streak：目前連續答對次數（答錯歸零），masteredAt：連續答對 5 次的時間
-  taigi:     ['id', 'streak', 'correct', 'wrong', 'lastAt', 'masteredAt']
+  taigi:     ['id', 'streak', 'correct', 'wrong', 'lastAt', 'masteredAt'],
+  // 日文學習：每個學習項目的進度（id 例如 h:あ、w:w1-01；L: 開頭代表看過該單元說明）
+  //   box / nextReview：間隔複習用（box 越大越熟，nextReview 是下次該複習的日期），addedAt：第一次學的日期
+  japanese:  ['id', 'box', 'nextReview', 'correct', 'wrong', 'lastAt', 'addedAt']
 };
 
 // 這些欄位讀出來時轉成數字，其他一律當文字
