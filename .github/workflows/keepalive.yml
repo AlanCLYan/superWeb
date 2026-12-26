@@ -1,0 +1,23 @@
+name: 保持排程啟用
+
+on:
+  schedule:
+    # 每月 1 日台灣時間 09:23 執行
+    - cron: '23 1 1 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 重新啟用所有排程
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in fetch-flights.yml fetch-news.yml fetch-english.yml keepalive.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable"
+            echo "已啟用 $wf"
+          done
