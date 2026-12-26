@@ -56,7 +56,9 @@ async function serp(params) {
   const res = await fetch(`${SERPAPI_BASE}/search.json?${qs}`);
   const data = await res.json();
   // 查無航班時 SerpApi 會回傳錯誤訊息，這種情況當作「沒有結果」而不是失敗
-  if (data.error && /hasn't returned any results/i.test(data.error)) return {};
+  //   Google Flights：「Google Flights hasn't returned any results for this query.」
+  //   彈性月份（Travel Explore）：「Empty results for departure_id: ... and arrival_id: ...」
+  if (data.error && /hasn't returned any results|empty results|no results/i.test(data.error)) return {};
   if (data.error) throw new Error(data.error);
   return data;
 }
